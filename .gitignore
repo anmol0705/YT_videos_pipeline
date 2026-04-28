@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+node_modules/
+output/
+remotion/src/data/scene-props.json
+*.mp4
+*.mp3
+*.wav
+.claude/

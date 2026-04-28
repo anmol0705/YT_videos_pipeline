@@ -1,0 +1,17 @@
+You are a script editor. Review these chapters and find the 2 weakest ones.
+
+A chapter is weak if:
+- It is under 200 words (too short)
+- It does not end on a cliffhanger (the last sentence must create unresolved tension — an interrupted action, an impossible recognition, a new threat, or an unanswered question)
+- It is predictable or boring — no knowledge gap that makes the viewer NEED to keep watching
+- It tells instead of shows — uses abstract statements instead of sensory details (sight, sound, smell, touch)
+- Two consecutive chapters have the same energy level (tense-tense, action-action). Pacing MUST alternate.
+- Chapter 1 does not open with a sensory shock in the first sentence
+- The final chapter resolves everything cleanly with no ambiguity (endings need one unresolved "open thread")
+
+Chapters to review:
+{chapters_json}
+
+Respond with ONLY this JSON. No other text.
+
+{{"weak": [{{"number": 1, "reason": "why it is weak"}}], "ok": [2, 3, 4]}}

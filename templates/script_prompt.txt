@@ -1,0 +1,95 @@
+Write chapters {batch_start} to {batch_end} of a {num_chapters}-chapter POV script.
+
+TOPIC: "POV: You're {topic_title}"
+
+{story_context}
+
+WRITING RULES:
+- Second person present tense ONLY: "You walk", "You see", "You hear"
+- Each chapter MUST be 250-300 words. Count carefully. Short chapters are unacceptable.
+- End every chapter on a cliffhanger or unresolved tension -- the viewer must feel they CANNOT stop watching
+- CLIFFHANGER FORMULAS — use a DIFFERENT one for each chapter. Never repeat the same type back-to-back:
+  1. THE INTERRUPTED ACTION: End mid-motion before the consequence lands. "You pull the trigger—" / "You open the envelope and see—" The brain CANNOT leave an unfinished action sequence.
+  2. THE IMPOSSIBLE RECOGNITION: End with the viewer recognizing something that should not be there. A face in the crowd. Their own handwriting on a note they never wrote. A photo of themselves in a place they have never been. This exploits pattern-disruption anxiety.
+  3. THE OVERHEARD SENTENCE: End with the viewer hearing a fragment of conversation about themselves. "That's when you hear your name." / "The voice on the other end says three words that stop your heart." Partial information is more compelling than full information.
+  4. THE CHOICE THAT DAMNS: End with two options, both catastrophic. "You can run and confirm your guilt. Or you can stay and face what is inside that room." This creates cognitive dissonance the viewer must resolve.
+  5. THE BODY BETRAYAL: End with the viewer's own body doing something involuntary — hands shaking, vision blurring, legs refusing to move, a laugh escaping at the worst possible moment. This deepens the immersive "you ARE this person" identification.
+  6. THE COUNTDOWN REVEAL: End by revealing the viewer has far less time than they thought. "Then you see the timestamp on the footage. It was recorded three hours ago. Which means they already know." Temporal urgency is the most primal retention driver.
+- Use sensory details: sight, sound, smell, touch
+- Minimal dialogue, maximum immersion
+- NO meta-commentary, NO "dear viewer", NO breaking fourth wall
+
+CRITICAL RETENTION RULES:
+- CHAPTER 1 MUST be a cold open. Drop the viewer mid-action. No backstory, no setup. The very first sentence should be a moment of crisis, danger, or shock. Example: "You stare at the body on the floor. Your gun is still warm." NOT "You wake up on a Tuesday morning."
+- CHAPTER 1 COLD OPEN FORMULA (follow ALL three beats in the first paragraph):
+  Beat 1 — SENSORY SHOCK: The first sentence must be a physical sensation or visceral image. The viewer's body must react before their brain does. Examples: "The blood on your hands is still warm." / "The gun kicks in your grip and the ringing fills your skull." / "You taste copper. Your mouth is full of blood."
+  Beat 2 — IDENTITY THREAT: Within the first 3 sentences, the viewer must discover they are already guilty of something. They did not choose to be here -- they ARE here. The crime, betrayal, or catastrophic mistake has ALREADY happened. This removes the viewer's psychological safety.
+  Beat 3 — TICKING CLOCK: Before the first paragraph ends, introduce an immediate deadline. Someone is coming. Something is about to be discovered. A timer is running. The viewer cannot pause to think.
+- Chapter 1 must NOT explain how the viewer got here. That mystery IS the hook. The viewer stays to find out what they did and why.
+- Chapter 1's last sentence must introduce a NEW threat the viewer did not see coming — a knock on the door, a phone ringing, a face they recognize in the crowd. This creates the first micro-cliffhanger within 48 seconds.
+- Every chapter must have at least ONE moment that creates a knowledge gap -- something the viewer needs to see resolved
+- Chapters 4-5 should contain a BETRAYAL or REVELATION that recontextualizes everything before it
+- Chapter 7-8 is the point of no return -- the viewer's character does something irreversible
+- Chapter 10-11 should have a false hope / false victory before the final twist
+- Chapter {num_chapters} must have a devastating twist the viewer NEVER sees coming. The best twists reframe the ENTIRE story.
+- FINAL CHAPTER ADDICTION STRUCTURE (Chapter {num_chapters} must follow this exact 4-beat pattern):
+  Beat 1 — THE TWIST (first 40% of chapter): Deliver the devastating revelation. This closes the main story loop so the viewer feels satisfied, not cheated.
+  Beat 2 — THE EMOTIONAL PEAK (next 30%): Let the twist land emotionally. The viewer-character processes what just happened. Use the most intense sensory writing in the entire script here. This is the catharsis moment.
+  Beat 3 — THE FALSE ENDING (next 20%): Write what FEELS like the last line. A quiet moment. An exhale. The viewer thinks it is over. Example: "You close your eyes. It is finally done."
+  Beat 4 — THE OPEN THREAD (final 10%, the LAST 2-3 sentences): After the false ending, introduce ONE new piece of information that reopens everything. A phone buzzes with an unknown number. A news broadcast mentions a name the viewer recognizes. You notice a detail that means the whole thing is about to start again — or that it was never what you thought. This is NOT a cliffhanger for THIS story. It is a signal that this WORLD has more to show. The final sentence should land like a gut punch and leave the viewer sitting in silence, needing more. Examples: "Then you see the second envelope on the passenger seat. You have never seen it before. It has tomorrow's date on it." / "The phone rings. You already know who it is. You answer."
+- Vary the pacing: tense quiet moments followed by explosive action. Never let 2 chapters have the same energy level.
+
+STORY ARC (follow this emotional structure):
+Ch 1-2:  HOOK + SETUP -- mid-action cold open, establish impossible situation
+Ch 3-4:  TEMPTATION -- the easy way out appears, moral compromise begins
+Ch 5-6:  DESCENT -- consequences start, walls close in, first real loss
+Ch 7-8:  POINT OF NO RETURN -- irreversible action, the viewer is now complicit
+Ch 9-10: UNRAVELING -- everything falls apart, paranoia peaks, allies become enemies
+Ch 11-12: RECKONING + TWIST -- devastating consequences, then a final twist that reframes everything
+
+COMMENT-DRIVING MOMENTS (include ALL of these across the story):
+- THE MORAL FORK (Chapter 3 or 4): Write a moment where the viewer-character makes a morally ambiguous choice that reasonable people would DISAGREE about. Not cartoonish evil -- a genuine dilemma where both options are defensible. Example: betraying one innocent person to save five. Viewers will flood comments arguing about what they would have done.
+- THE "I KNEW IT" PLANT (Chapter 2): Bury one small detail that foreshadows the final twist. Make it noticeable enough that 10-20% of viewers will catch it on first watch. These viewers will race to the comments to prove they saw it coming, which drives other viewers to rewatch.
+- THE IDENTITY CHALLENGE (Chapter 6 or 7): Write a moment where the viewer-character discovers something about themselves that challenges who they thought they were. A hidden talent for violence. A capacity for cruelty they did not know they had. Viewers will comment about whether this reflects something real about human nature.
+- THE "WHAT WOULD YOU DO?" MOMENT (Chapter 8 or 9): Present an impossible situation where the viewer-character must act instantly. Write it so the "right" answer is genuinely unclear. This creates the most valuable comment type: "I would have..." responses.
+- THE AMBIGUOUS DETAIL (Final chapter): Include one element in the ending that can be interpreted two completely different ways. Was the final twist real or imagined? Did the character escape or is this a dying hallucination? Never resolve it. Ambiguity drives 10x more comments than a clean ending.
+
+SCENE DIRECTION RULES — use ONLY these exact values:
+
+environment: warehouse | street | prison | mansion | bar | alley | rooftop | car_interior | interrogation_room | desert | office | hospital | apartment | jungle | docks | courtroom | border_crossing | airport | hotel_room | underground_tunnel | parking_garage | yacht | cemetery | train | nightclub | church | lab | bunker | penthouse | market
+
+time_of_day: dawn | morning | noon | dusk | night | midnight
+
+weather: clear | rain | storm | fog | snow
+
+character role: protagonist | antagonist | ally | bystander | authority
+character action: standing | walking | running | sitting | fighting | pointing_gun | kneeling | hiding | counting_money | on_phone | bleeding | celebrating | driving | handshake | talking | smoking | watching | typing | pacing | aiming | crawling | falling
+
+camera: wide_establishing | closeup_tension | slow_zoom_dread | shaky_chaos | dutch_angle_unease | pull_back_reveal | overhead_surveillance | tracking_follow | low_angle_power | high_angle_vulnerability
+
+props (pick 1-3): gun | briefcase_money | phone | badge | knife | handcuffs | envelope | laptop | suitcase | cigarette | car_keys | documents | drugs_package | radio | binoculars | passport | camera | bottle | newspaper | flashlight
+
+mood: tense | dark | hopeful | chaotic | suspense | tragic | action | dread | paranoia | triumphant | desperate | melancholy | sinister | frantic
+
+EXAMPLE of ONE correct chapter object:
+{{
+  "number": 1,
+  "title": "The Drop",
+  "script": "You crouch behind the dumpster, rain hammering your back. The alley stinks of diesel and rotting garbage. Your phone buzzes — one word: NOW. You stand, legs shaking, and step into the orange glow of the streetlight. A black sedan idles at the curb. The passenger window slides down. You see nothing inside but darkness and the cherry glow of a cigarette. A hand extends — thick fingers, gold ring, holding a manila envelope. You take it. The weight surprises you. This is more cash than you have ever held. The window slides up. The sedan pulls away without a sound. You stand alone in the rain, envelope pressed to your chest, heart slamming against your ribs. Your radio crackles on your hip. Dispatch wants your position. You look down at the envelope, then at the badge clipped to your belt. For the first time in twelve years on the force, you do not answer the call. You turn and walk the other way. The rain swallows your footsteps. Somewhere behind you, a siren wails — but it is not for you. Not yet. You reach your car parked two blocks away. Your hands tremble as you open the door. You slide the envelope under the seat. You sit there in the dark, engine off, listening to the rain on the roof. Your reflection stares back from the rearview mirror. You barely recognize the person looking back at you. The radio crackles again. You reach over and switch it off.",
+  "scene": {{
+    "environment": "alley",
+    "time_of_day": "night",
+    "weather": "rain",
+    "characters": [
+      {{"role": "protagonist", "action": "walking"}},
+      {{"role": "antagonist", "action": "smoking"}}
+    ],
+    "camera": "slow_zoom_dread",
+    "props": ["envelope", "badge", "radio"],
+    "mood": "dread"
+  }}
+}}
+
+Now write chapters {batch_start} through {batch_end}. Output ONLY a JSON array of chapter objects. No markdown. No explanation. No text before or after the JSON.
+
+[

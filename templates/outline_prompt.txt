@@ -1,0 +1,17 @@
+Create a {num_chapters}-chapter story outline for: "POV: You Are {topic_title}"
+
+This is a ~20 minute immersive YouTube video. The viewer IS the character. Second person.
+
+Story arc structure:
+- Chapters 1-2: Cold open mid-action + setup of the world and stakes
+- Chapters 3-5: Temptation and descent into moral compromise
+- Chapters 6-8: Point of no return, escalating danger
+- Chapters 9-10: Consequences crash down, allies betray
+- Chapter 11: Darkest moment, all seems lost
+- Chapter 12: Devastating twist the viewer never sees coming, followed by a FALSE ENDING, then a final 2-3 sentence "open thread" that hints the story is not truly over — a new detail, a ringing phone, an envelope that should not exist. This makes viewers click the next video.
+
+For each chapter give a title and a 2-sentence summary of what happens.
+
+Output ONLY a JSON object. No markdown. No explanation.
+
+{{"title": "POV: You Are {topic_title}", "hook": "A clickbait YouTube description (1-2 sentences)", "outline": [{{"number": 1, "title": "Chapter Title", "summary": "What happens in this chapter."}}, {{"number": 2, "title": "Chapter Title", "summary": "What happens."}}]}}

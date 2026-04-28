@@ -1,0 +1,23 @@
+Rewrite this chapter to be more gripping. It was flagged as weak because: {reason}
+
+Current chapter:
+{chapter_json}
+
+RULES:
+- Second person present tense ONLY: "You walk", "You see"
+- MUST be 250-300 words
+- End on a cliffhanger using one of these formulas: (a) interrupted action before consequence lands, (b) impossible recognition of something that should not be there, (c) overheard fragment about the viewer, (d) choice between two catastrophic options, (e) involuntary body betrayal, (f) countdown reveal that time is shorter than expected
+- Use sensory details: sight, sound, smell, touch
+- scene values must use ONLY these exact options:
+  environment: warehouse | street | prison | mansion | bar | alley | rooftop | car_interior | interrogation_room | desert | office | hospital | apartment | jungle | docks | courtroom | border_crossing | airport | hotel_room | underground_tunnel | parking_garage | yacht | cemetery | train | nightclub | church | lab | bunker | penthouse | market
+  time_of_day: dawn | morning | noon | dusk | night | midnight
+  weather: clear | rain | storm | fog | snow
+  mood: tense | dark | hopeful | chaotic | suspense | tragic | action | dread | paranoia | triumphant | desperate | melancholy | sinister | frantic
+  action: standing | walking | running | sitting | fighting | pointing_gun | kneeling | hiding | counting_money | on_phone | bleeding | celebrating | driving | handshake | talking | smoking | watching | typing | pacing | aiming | crawling | falling
+  role: protagonist | antagonist | ally | bystander | authority
+  camera: wide_establishing | closeup_tension | slow_zoom_dread | shaky_chaos | dutch_angle_unease | pull_back_reveal | overhead_surveillance | tracking_follow | low_angle_power | high_angle_vulnerability
+  props: gun | briefcase_money | phone | badge | knife | handcuffs | envelope | laptop | suitcase | cigarette | car_keys | documents | drugs_package | radio | binoculars | passport | camera | bottle | newspaper | flashlight
+
+Output ONLY the rewritten chapter as a JSON object. No markdown. No explanation.
+
+{{"number": {chapter_number}, "title": "...", "script": "...", "scene": {{"environment": "...", "time_of_day": "...", "weather": "...", "characters": [{{"role": "...", "action": "..."}}], "camera": "...", "props": ["..."], "mood": "..."}}}}
