@@ -8,6 +8,7 @@ import { AnimatedCaptions } from "./AnimatedCaptions";
 import { Vignette } from "./Vignette";
 import { Particles } from "./Particles";
 import { PropRenderer } from "./PropRenderer";
+import { CinematicOverlay } from "./CinematicOverlay";
 import type { ChapterData, SubSceneData } from "../types";
 
 const SubSceneView: React.FC<{
@@ -68,6 +69,7 @@ export const SceneComposition: React.FC<{ chapter: ChapterData }> = ({ chapter }
           <PropRenderer props={scene.props} characters={scene.characters} mood={scene.mood} />
         </CameraMovement>
         <Vignette />
+        <CinematicOverlay mood={scene.mood} />
         <AnimatedCaptions captions={captions} mood={scene.mood} />
       </AbsoluteFill>
     );
@@ -90,6 +92,7 @@ export const SceneComposition: React.FC<{ chapter: ChapterData }> = ({ chapter }
         );
       })}
       <Vignette />
+      <CinematicOverlay mood={scene.mood} />
       <AnimatedCaptions captions={captions} mood={scene.mood} />
     </AbsoluteFill>
   );
