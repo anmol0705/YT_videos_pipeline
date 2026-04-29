@@ -8,6 +8,8 @@ class LLMSettings(BaseModel):
     model: str = "qwen2.5:7b-instruct-q4_K_M"
     temperature: float = 0.7
     max_tokens: int = 4096
+    mode: str = "ollama"  # "ollama" | "manual" | "hybrid"
+    hybrid_manual_tasks: list[str] = ["chapters", "rewrite"]
 
 
 class VoiceSettings(BaseModel):

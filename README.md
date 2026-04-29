@@ -61,12 +61,12 @@ That single command produces:
 
 | Stage | Module | Engine | What It Does |
 |-------|--------|--------|--------------|
-| 1 | `script_writer.py` | Ollama (qwen2.5:7b) | Generates 12-chapter POV script with scene directions |
+| 1 | `script_writer.py` | LLM Router (Ollama / Manual / Hybrid) | Generates 12-chapter POV script with scene directions |
 | 2 | `voiceover.py` | Edge TTS | Produces narration audio with word-level timing |
 | 3a | `sound_design.py` | NumPy (float32) | Creates mood-matched procedural ambient soundscapes |
-| 3b | `renderer.py` | Remotion (React) | Renders animated video with characters and environments |
+| 3b | `renderer.py` | Remotion (React) | Renders animated video with sub-scene cuts, expressions, props |
 | 4 | `assembler.py` | FFmpeg | Mixes narration + ambient + music into final video |
-| 5a | `thumbnail.py` | Pillow | Generates click-optimized thumbnail |
+| 5a | `thumbnail.py` | Pillow | Generates dramatic close-up thumbnail with expression |
 | 5b | `metadata.py` | Template | Produces SEO description, tags, timestamps |
 
 ---
@@ -134,8 +134,14 @@ python3 create_video.py --chapters 2 "a corrupt border patrol agent"
 ### Basic Commands
 
 ```bash
-# Generate a full 12-chapter video
+# Generate a full 12-chapter video (local Ollama)
 python3 create_video.py "a detective trapped in a serial killer's game"
+
+# Use Claude/Gemini for writing (paste prompts to free tier -- best quality)
+python3 create_video.py --llm manual "a detective trapped in a serial killer's game"
+
+# Hybrid: Ollama for outline/critique, you paste chapters to Claude (recommended)
+python3 create_video.py --llm hybrid "a detective trapped in a serial killer's game"
 
 # Shorter video (faster iteration)
 python3 create_video.py --chapters 6 "the most dangerous hacker in the world"
@@ -146,6 +152,22 @@ python3 create_video.py --voice dark_british "a double agent who forgot which si
 # List available voice presets
 python3 create_video.py --list-voices
 ```
+
+### LLM Modes
+
+| Mode | Flag | How It Works | Best For |
+|------|------|-------------|----------|
+| **Ollama** | `--llm ollama` (default) | Fully automated, local qwen2.5:7b | Quick iteration, testing |
+| **Manual** | `--llm manual` | Prints each prompt, you paste to Claude/Gemini/ChatGPT | Maximum script quality |
+| **Hybrid** | `--llm hybrid` | Chapters + rewrites go manual, outline/critique stay local | Best balance of quality vs. effort |
+
+In manual/hybrid mode, the pipeline:
+1. Displays the prompt with clear `--- COPY FROM HERE ---` markers
+2. You paste it into Claude.ai / Gemini / ChatGPT (free tiers work)
+3. Copy the AI response back into the terminal
+4. Type `END` or press Enter twice to continue
+
+Typically 4-5 paste operations for a full 12-chapter video with hybrid mode.
 
 ### Advanced Commands
 
@@ -222,9 +244,12 @@ Edge TTS generates natural speech with:
 ### Visual Rendering (Remotion)
 
 The React-based renderer produces animated scenes with:
-- **Stickman characters** — 22 unique action poses with idle animation
-- **Dynamic environments** — Gradient skies, structural elements, atmospheric lighting
-- **Camera movements** — Smooth zoom, shake, tracking, dutch angle
+- **Stickman characters with facial expressions** — 22 action poses + 8 expression types (angry, shocked, fearful, sinister, sad, determined, happy, neutral) with animated eye drift
+- **Visual props** — 20 SVG prop types (gun, knife, badge, phone, envelope, etc.) rendered near characters or as environmental elements
+- **Sub-scene cuts** — Each chapter splits into 3-5 sub-scenes with different camera angles (mimics real editing rhythm, ~12-18 sec per cut)
+- **Expression escalation** — Protagonist's expression intensifies across sub-scenes (e.g., determined -> angry -> shocked)
+- **Dynamic environments** — 30 unique environments with gradient skies, structural elements, atmospheric lighting
+- **Camera movements** — 10 camera types rotated per mood (zoom, shake, tracking, dutch angle, overhead, etc.)
 - **Weather effects** — Rain particles, fog layers, snow
 - **Animated captions** — Binary-search sync, 2Hz pulse on active word, mood-colored glow
 - **Chapter transitions** — Fade/dissolve between scenes
@@ -250,11 +275,13 @@ Each mood maps to a psychology-tuned configuration:
 ### Thumbnail Generation
 
 Pillow-based generator producing high-CTR thumbnails:
-- Mood-matched color palettes (14 distinct schemes)
-- Environment silhouettes (30 scene types)
-- Expressive stickman characters with action poses
-- Rule-of-thirds composition
-- Dramatic text overlay with glow effects
+- **Dramatic face close-up** — Large stickman face (fills 60% of height) with exaggerated expression
+- **Mood-matched color palettes** — 14 distinct schemes with intense glow effects
+- **Triple-outline text** — 2-4 word impact text with black shadow + accent outline + white fill (readable at any size)
+- **Depth composition** — Background silhouette figure creates threat/contrast
+- **Sweat drops** — Added for shocked/fearful moods (visual urgency)
+- **Heavy vignette** — Draws eye to center face + text
+- **"POV" badge** — Bold red badge top-left for brand consistency
 
 ---
 
@@ -266,12 +293,13 @@ Pillow-based generator producing high-CTR thumbnails:
 ├── config/
 │   └── settings.py              # Pydantic configuration (all tunables)
 ├── modules/
+│   ├── llm_router.py            # LLM backend router (Ollama/Manual/Hybrid)
 │   ├── script_writer.py         # LLM script generation + validation
 │   ├── voiceover.py             # Edge TTS audio + timing
 │   ├── sound_design.py          # Procedural ambient audio
-│   ├── renderer.py              # Remotion scene prop builder + render
+│   ├── renderer.py              # Scene props + sub-scene splitting + render
 │   ├── assembler.py             # FFmpeg final assembly
-│   ├── thumbnail.py             # Pillow thumbnail generation
+│   ├── thumbnail.py             # Dramatic close-up thumbnail generation
 │   ├── metadata.py              # SEO description + tags
 │   └── topic_engine.py          # Viral topic generation + calendar
 ├── templates/
@@ -293,8 +321,9 @@ Pillow-based generator producing high-CTR thumbnails:
 │           ├── ChapterTitleCard.tsx    # Chapter intro cards
 │           ├── Environment.tsx         # Background rendering
 │           ├── Particles.tsx           # Atmospheric particles
-│           ├── SceneComposition.tsx    # Scene orchestrator
-│           ├── StickmanCharacter.tsx   # Animated characters
+│           ├── PropRenderer.tsx        # SVG prop rendering (20 types)
+│           ├── SceneComposition.tsx    # Sub-scene orchestrator
+│           ├── StickmanCharacter.tsx   # Characters with facial expressions
 │           ├── Transition.tsx          # Scene transitions
 │           ├── Vignette.tsx            # Cinematic vignette
 │           └── WeatherEffects.tsx      # Rain/snow/fog
@@ -379,6 +408,11 @@ Designed to run on machines with 16GB RAM or less:
 
 ## Technical Highlights
 
+- **LLM Router with Manual Mode**: Route quality-critical tasks (chapters, rewrites) to Claude/Gemini free tiers while keeping fast tasks on local Ollama
+- **Sub-scene splitting**: Algorithmic chapter splitting into 3-5 sub-scenes using caption gap analysis for natural cut points
+- **Expression escalation**: Characters' facial expressions intensify across sub-scenes within a chapter (determined → angry → shocked)
+- **20 SVG prop types**: Context-aware prop placement (gun at extended arm when `pointing_gun`, phone near head when `on_phone`)
+- **Dramatic close-up thumbnails**: Large expressive face filling 60% of frame with triple-outline text
 - **Fuzzy enum correction**: 100+ entry mapping handles common LLM misspellings (`"warehouse_interior"` → `"warehouse"`, `"running_away"` → `"running"`)
 - **Binary search caption sync**: O(log n) word lookup instead of O(n) linear scan
 - **Deterministic rendering**: No `Math.random()` in Remotion components — prevents per-frame flicker

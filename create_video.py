@@ -34,16 +34,19 @@ def _preflight_check() -> bool:
     import subprocess
     ok = True
 
-    # Check Ollama
-    try:
-        import requests
-        r = requests.get("http://localhost:11434/v1/models", timeout=5)
-        if r.status_code != 200:
-            console.print("[red]Ollama is not responding at localhost:11434[/]")
+    # Check Ollama (skip if using manual mode)
+    if settings.llm.mode != "manual":
+        try:
+            import requests
+            r = requests.get("http://localhost:11434/v1/models", timeout=5)
+            if r.status_code != 200:
+                console.print("[red]Ollama is not responding at localhost:11434[/]")
+                ok = False
+        except Exception:
+            console.print("[red]Ollama is not running. Start with: ollama serve[/]")
             ok = False
-    except Exception:
-        console.print("[red]Ollama is not running. Start with: ollama serve[/]")
-        ok = False
+    else:
+        console.print("  [dim]LLM: manual mode (paste to Claude/Gemini)[/]")
 
     # Check ffmpeg
     result = subprocess.run(["ffmpeg", "-version"], capture_output=True, timeout=5)
@@ -85,21 +88,27 @@ def _unload_ollama_model():
 @click.argument("topic", required=False, default=None)
 @click.option("-c", "--chapters", default=12, help="Number of chapters (default 12)")
 @click.option("--voice", default="dramatic_male", help="Voice preset")
+@click.option("--llm", type=click.Choice(["ollama", "manual", "hybrid"]), default="ollama", help="LLM mode: ollama (local), manual (paste to AI), hybrid (quality tasks manual)")
 @click.option("--from-script", type=click.Path(exists=True), help="Use existing script JSON")
 @click.option("--skip-script", is_flag=True, help="Skip script generation")
 @click.option("--skip-audio", is_flag=True, help="Skip audio generation")
 @click.option("--skip-render", is_flag=True, help="Skip Remotion render")
 @click.option("--list-voices", is_flag=True, help="List available voices")
 @click.pass_context
-def cli(ctx, topic, chapters, voice, from_script, skip_script, skip_audio, skip_render, list_voices):
+def cli(ctx, topic, chapters, voice, llm, from_script, skip_script, skip_audio, skip_render, list_voices):
     """Create a POV storytelling video from a topic.
 
     \b
     Usage:
       python3 create_video.py "a corrupt border patrol agent"
+      python3 create_video.py --llm hybrid "a corrupt border patrol agent"
+      python3 create_video.py --llm manual "topic"
       python3 create_video.py --chapters 10 "topic"
       python3 create_video.py topics --niche "Crime"
     """
+    # Set LLM mode globally
+    settings.llm.mode = llm
+
     if list_voices:
         _list_voices()
         return

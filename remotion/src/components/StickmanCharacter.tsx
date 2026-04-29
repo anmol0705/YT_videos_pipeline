@@ -1,4 +1,5 @@
-import { useCurrentFrame, interpolate } from "remotion";
+import React from "react";
+import { useCurrentFrame } from "remotion";
 import { MOOD_PALETTES } from "../types";
 
 const ACTION_POSES: Record<string, (frame: number) => { arms: number[]; legs: number[]; body: number }> = {
@@ -122,13 +123,184 @@ const ROLE_COLORS: Record<string, string> = {
   authority: "#ffd700",
 };
 
+const StickmanFace: React.FC<{
+  expression: string;
+  cx: number;
+  cy: number;
+  radius: number;
+  scale: number;
+  color: string;
+  frame: number;
+}> = ({ expression, cx, cy, radius, scale, color, frame }) => {
+  const eyeY = cy - radius * 0.15;
+  const eyeSpread = radius * 0.35;
+  const mouthY = cy + radius * 0.4;
+  const eyeDrift = Math.sin(frame * 0.02) * 1.5;
+
+  const eyeL = cx - eyeSpread + eyeDrift;
+  const eyeR = cx + eyeSpread + eyeDrift;
+
+  let eyes: React.ReactNode = null;
+  let eyebrows: React.ReactNode = null;
+  let mouth: React.ReactNode = null;
+
+  const eyeSize = 3 * scale;
+  const browLen = radius * 0.25;
+  const browY = eyeY - radius * 0.25;
+
+  switch (expression) {
+    case "angry":
+      eyes = (
+        <>
+          <ellipse cx={eyeL} cy={eyeY} rx={eyeSize} ry={eyeSize * 0.6} fill={color} />
+          <ellipse cx={eyeR} cy={eyeY} rx={eyeSize} ry={eyeSize * 0.6} fill={color} />
+        </>
+      );
+      eyebrows = (
+        <>
+          <line x1={eyeL - browLen} y1={browY + 3} x2={eyeL + browLen} y2={browY - 4} stroke={color} strokeWidth={2.5 * scale} strokeLinecap="round" />
+          <line x1={eyeR - browLen} y1={browY - 4} x2={eyeR + browLen} y2={browY + 3} stroke={color} strokeWidth={2.5 * scale} strokeLinecap="round" />
+        </>
+      );
+      mouth = (
+        <path d={`M ${cx - radius * 0.25} ${mouthY + 2} Q ${cx} ${mouthY - 4} ${cx + radius * 0.25} ${mouthY + 2}`} stroke={color} strokeWidth={2 * scale} fill="none" strokeLinecap="round" />
+      );
+      break;
+
+    case "shocked":
+      eyes = (
+        <>
+          <circle cx={eyeL} cy={eyeY} r={eyeSize * 1.5} fill="none" stroke={color} strokeWidth={2 * scale} />
+          <circle cx={eyeR} cy={eyeY} r={eyeSize * 1.5} fill="none" stroke={color} strokeWidth={2 * scale} />
+        </>
+      );
+      eyebrows = (
+        <>
+          <line x1={eyeL - browLen} y1={browY - 2} x2={eyeL + browLen} y2={browY + 2} stroke={color} strokeWidth={2 * scale} strokeLinecap="round" />
+          <line x1={eyeR - browLen} y1={browY + 2} x2={eyeR + browLen} y2={browY - 2} stroke={color} strokeWidth={2 * scale} strokeLinecap="round" />
+        </>
+      );
+      mouth = (
+        <ellipse cx={cx} cy={mouthY + 3} rx={radius * 0.12} ry={radius * 0.18} fill="none" stroke={color} strokeWidth={2 * scale} />
+      );
+      break;
+
+    case "fearful":
+      eyes = (
+        <>
+          <circle cx={eyeL} cy={eyeY} r={eyeSize * 1.3} fill="none" stroke={color} strokeWidth={2 * scale} />
+          <circle cx={eyeL} cy={eyeY} r={eyeSize * 0.5} fill={color} />
+          <circle cx={eyeR} cy={eyeY} r={eyeSize * 1.3} fill="none" stroke={color} strokeWidth={2 * scale} />
+          <circle cx={eyeR} cy={eyeY} r={eyeSize * 0.5} fill={color} />
+        </>
+      );
+      eyebrows = (
+        <>
+          <line x1={eyeL - browLen} y1={browY - 3} x2={eyeL + browLen} y2={browY + 2} stroke={color} strokeWidth={2 * scale} strokeLinecap="round" />
+          <line x1={eyeR - browLen} y1={browY + 2} x2={eyeR + browLen} y2={browY - 3} stroke={color} strokeWidth={2 * scale} strokeLinecap="round" />
+        </>
+      );
+      mouth = (
+        <path d={`M ${cx - radius * 0.2} ${mouthY + 3} Q ${cx - radius * 0.1} ${mouthY + 1} ${cx} ${mouthY + 4} Q ${cx + radius * 0.1} ${mouthY + 1} ${cx + radius * 0.2} ${mouthY + 3}`} stroke={color} strokeWidth={1.5 * scale} fill="none" />
+      );
+      break;
+
+    case "sinister":
+      eyes = (
+        <>
+          <ellipse cx={eyeL} cy={eyeY} rx={eyeSize} ry={eyeSize * 0.5} fill={color} />
+          <ellipse cx={eyeR} cy={eyeY} rx={eyeSize} ry={eyeSize * 0.5} fill={color} />
+        </>
+      );
+      eyebrows = (
+        <>
+          <line x1={eyeL - browLen} y1={browY + 1} x2={eyeL + browLen} y2={browY - 5} stroke={color} strokeWidth={2 * scale} strokeLinecap="round" />
+          <line x1={eyeR - browLen} y1={browY - 3} x2={eyeR + browLen} y2={browY + 2} stroke={color} strokeWidth={2 * scale} strokeLinecap="round" />
+        </>
+      );
+      mouth = (
+        <path d={`M ${cx - radius * 0.22} ${mouthY + 2} Q ${cx - radius * 0.05} ${mouthY - 3} ${cx + radius * 0.22} ${mouthY - 2}`} stroke={color} strokeWidth={2 * scale} fill="none" strokeLinecap="round" />
+      );
+      break;
+
+    case "sad":
+      eyes = (
+        <>
+          <circle cx={eyeL} cy={eyeY + 1} r={eyeSize * 0.8} fill={color} />
+          <circle cx={eyeR} cy={eyeY + 1} r={eyeSize * 0.8} fill={color} />
+        </>
+      );
+      eyebrows = (
+        <>
+          <line x1={eyeL - browLen} y1={browY - 3} x2={eyeL + browLen} y2={browY} stroke={color} strokeWidth={1.8 * scale} strokeLinecap="round" />
+          <line x1={eyeR - browLen} y1={browY} x2={eyeR + browLen} y2={browY - 3} stroke={color} strokeWidth={1.8 * scale} strokeLinecap="round" />
+        </>
+      );
+      mouth = (
+        <path d={`M ${cx - radius * 0.2} ${mouthY + 4} Q ${cx} ${mouthY} ${cx + radius * 0.2} ${mouthY + 4}`} stroke={color} strokeWidth={2 * scale} fill="none" strokeLinecap="round" />
+      );
+      break;
+
+    case "determined":
+      eyes = (
+        <>
+          <ellipse cx={eyeL} cy={eyeY} rx={eyeSize * 0.9} ry={eyeSize * 0.7} fill={color} />
+          <ellipse cx={eyeR} cy={eyeY} rx={eyeSize * 0.9} ry={eyeSize * 0.7} fill={color} />
+        </>
+      );
+      eyebrows = (
+        <>
+          <line x1={eyeL - browLen} y1={browY} x2={eyeL + browLen} y2={browY - 2} stroke={color} strokeWidth={2.5 * scale} strokeLinecap="round" />
+          <line x1={eyeR - browLen} y1={browY - 2} x2={eyeR + browLen} y2={browY} stroke={color} strokeWidth={2.5 * scale} strokeLinecap="round" />
+        </>
+      );
+      mouth = (
+        <line x1={cx - radius * 0.2} y1={mouthY + 2} x2={cx + radius * 0.2} y2={mouthY + 2} stroke={color} strokeWidth={2.5 * scale} strokeLinecap="round" />
+      );
+      break;
+
+    case "happy":
+      eyes = (
+        <>
+          <circle cx={eyeL} cy={eyeY} r={eyeSize} fill={color} />
+          <circle cx={eyeR} cy={eyeY} r={eyeSize} fill={color} />
+        </>
+      );
+      mouth = (
+        <path d={`M ${cx - radius * 0.22} ${mouthY} Q ${cx} ${mouthY + 7} ${cx + radius * 0.22} ${mouthY}`} stroke={color} strokeWidth={2 * scale} fill="none" strokeLinecap="round" />
+      );
+      break;
+
+    default: // neutral
+      eyes = (
+        <>
+          <circle cx={eyeL} cy={eyeY} r={eyeSize * 0.9} fill={color} />
+          <circle cx={eyeR} cy={eyeY} r={eyeSize * 0.9} fill={color} />
+        </>
+      );
+      mouth = (
+        <line x1={cx - radius * 0.15} y1={mouthY + 2} x2={cx + radius * 0.15} y2={mouthY + 2} stroke={color} strokeWidth={1.5 * scale} strokeLinecap="round" />
+      );
+      break;
+  }
+
+  return (
+    <>
+      {eyes}
+      {eyebrows}
+      {mouth}
+    </>
+  );
+};
+
 export const StickmanCharacter: React.FC<{
   role: string;
   action: string;
   x: number;
   y: number;
   mood: string;
-}> = ({ role, action, x, y, mood }) => {
+  expression?: string;
+}> = ({ role, action, x, y, mood, expression = "neutral" }) => {
   const frame = useCurrentFrame();
   const palette = MOOD_PALETTES[mood] || MOOD_PALETTES.tense;
 
@@ -161,11 +333,11 @@ export const StickmanCharacter: React.FC<{
             fill="none"
             stroke={color}
             strokeWidth={1}
-            opacity={0.1 + Math.sin(frame * 0.05) * 0.05}
+            opacity={0.15 + Math.sin(frame * 0.05) * 0.05}
           />
         )}
 
-        {/* Head */}
+        {/* Head outline */}
         <circle
           cx={cx}
           cy={headCy}
@@ -173,6 +345,17 @@ export const StickmanCharacter: React.FC<{
           fill="none"
           stroke={color}
           strokeWidth={3 * scale}
+        />
+
+        {/* Facial expression */}
+        <StickmanFace
+          expression={expression}
+          cx={cx}
+          cy={headCy}
+          radius={headRadius}
+          scale={scale}
+          color={color}
+          frame={frame}
         />
 
         {/* Body */}

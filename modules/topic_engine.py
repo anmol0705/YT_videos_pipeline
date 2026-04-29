@@ -1,6 +1,7 @@
 import json
 from rich.console import Console
-from modules.script_writer import _call_llm, _extract_json
+from modules.llm_router import call_llm as _call_llm
+from modules.script_writer import _extract_json
 
 console = Console()
 
@@ -75,7 +76,7 @@ Output ONLY a JSON array of {count} strings. Each string is lowercase and comple
     text = _call_llm([
         {"role": "system", "content": "Output ONLY a valid JSON array of strings. No explanation."},
         {"role": "user", "content": prompt},
-    ])
+    ], task="topics")
 
     try:
         topics = json.loads(text)

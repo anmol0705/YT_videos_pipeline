@@ -1,7 +1,6 @@
 import json
 import re
 from pathlib import Path
-from openai import OpenAI
 from rich.console import Console
 from config.settings import settings
 
@@ -108,33 +107,16 @@ _ENUM_CORRECTIONS = {
 }
 
 
-def _get_client() -> OpenAI:
-    return OpenAI(base_url=settings.llm.base_url, api_key=settings.llm.api_key)
+from modules.llm_router import call_llm as _call_llm_routed
 
 
 def _call_llm(
     messages: list[dict],
     temperature: float = None,
     max_tokens: int = None,
+    task: str = "default",
 ) -> str:
-    """Call the LLM with retry on empty response."""
-    client = _get_client()
-    temp = temperature if temperature is not None else settings.llm.temperature
-    tokens = max_tokens or settings.llm.max_tokens
-
-    for attempt in range(2):
-        response = client.chat.completions.create(
-            model=settings.llm.model,
-            messages=messages,
-            temperature=temp,
-            max_tokens=tokens,
-        )
-        text = response.choices[0].message.content
-        if text and text.strip():
-            return text
-        console.print(f"  [yellow]Empty response, retrying (attempt {attempt + 1})...[/]")
-
-    raise ValueError("LLM returned empty response after 2 attempts")
+    return _call_llm_routed(messages, temperature=temperature, max_tokens=max_tokens, task=task)
 
 
 def _extract_json(text: str) -> dict | list:
@@ -393,7 +375,7 @@ def _generate_outline(topic: str, topic_title: str, num_chapters: int) -> dict:
         {"role": "user", "content": prompt},
     ]
 
-    text = _call_llm(messages, temperature=0.8, max_tokens=2048)
+    text = _call_llm(messages, temperature=0.8, max_tokens=2048, task="outline")
     outline = _extract_json(text)
 
     # Handle if the model returned just an array of outline items
@@ -483,6 +465,7 @@ def _generate_chapter_batch(
         messages,
         temperature=settings.llm.temperature,
         max_tokens=settings.llm.max_tokens,
+        task="chapters",
     )
 
     # The prompt ends with "[" to prime the model.
@@ -536,7 +519,7 @@ def _critique_and_rewrite(chapters: list[dict], num_chapters: int) -> list[dict]
     ]
 
     try:
-        text = _call_llm(messages, temperature=0.5, max_tokens=1024)
+        text = _call_llm(messages, temperature=0.5, max_tokens=1024, task="critique")
         critique = _extract_json(text)
     except (ValueError, json.JSONDecodeError) as e:
         console.print(f"  [yellow]Critique parse failed ({e}), using word-count check only...[/]")
@@ -600,7 +583,7 @@ def _critique_and_rewrite(chapters: list[dict], num_chapters: int) -> list[dict]
         ]
 
         try:
-            text = _call_llm(messages, temperature=0.75, max_tokens=2048)
+            text = _call_llm(messages, temperature=0.75, max_tokens=2048, task="rewrite")
             rewrite = _extract_json(text)
             if isinstance(rewrite, dict) and "script" in rewrite:
                 rewrite["number"] = ch_num

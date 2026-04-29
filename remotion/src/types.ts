@@ -3,6 +3,14 @@ export interface CharacterData {
   action: string;
   x: number;
   y: number;
+  expression: string;
+}
+
+export interface SubSceneData {
+  camera: string;
+  characters: CharacterData[];
+  durationInFrames: number;
+  props: string[];
 }
 
 export interface SceneData {
@@ -30,6 +38,7 @@ export interface ChapterData {
   durationInFrames: number;
   scene: SceneData;
   captions: CaptionWord[];
+  subScenes?: SubSceneData[];
 }
 
 export interface SceneProps {
